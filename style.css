@@ -1,0 +1,223 @@
+/* ===== Colores ===== */
+:root {
+    --fondo: #eef1fb;
+    --texto: #181a33;
+    --texto-suave: #53577a;
+    --tarjeta: #ffffff;
+    --borde: #c9cee8;
+    --morado: #4a35d6;
+    --dorado: #8a5a00;
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #11122a;
+        --texto: #eceeff;
+        --texto-suave: #a9adcf;
+        --tarjeta: #1a1c3d;
+        --borde: #32366a;
+        --morado: #9d8cff;
+        --dorado: #ffc857;
+    }
+}
+
+
+/* ===== General ===== */
+body {
+    margin: 0;
+    padding: 0 16px;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+section {
+    margin-top: 48px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+
+/* ===== Presentación ===== */
+.foto {
+    width: 140px;
+    height: 140px;
+    border: 2px dashed var(--borde);
+    border-radius: 50%;
+    background: var(--tarjeta);
+    color: var(--texto-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+}
+
+.destacado {
+    color: var(--dorado);
+    font-weight: 600;
+}
+
+.barra {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+    padding: 2px;
+    border: 2px solid var(--borde);
+}
+
+.barra span {
+    flex: 1;
+}
+
+.barra .completo {
+    background: var(--morado);
+}
+
+.anios {
+    display: flex;
+    justify-content: space-between;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.subtitulo {
+    display: block;
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===== Tarjetas ===== */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.captura {
+    aspect-ratio: 16 / 9;
+    border: 1px dashed var(--borde);
+    color: var(--texto-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    object-fit: cover;
+}
+
+
+/* ===== Formación y contacto ===== */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+button {
+    background: var(--morado);
+    color: var(--fondo);
+    border: none;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ===== Barra de navegación ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* nombre a un lado, botones al otro */
+    align-items: center;
+    gap: 12px;
+    margin: 0 -16px;
+    padding: 12px 16px;
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.menu a {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.menu .nombre {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.enlaces a {
+    padding: 6px 12px;
+    border: 1px solid var(--borde);
+    font-size: 14px;
+}
+
+.enlaces a:hover {
+    background: var(--morado);
+    color: var(--fondo);
+}
+
+header,
+section {
+    scroll-margin-top: 80px;
+}
+
+/* En el celular la barra ocupa mucho: los botones van en una sola fila deslizable */
+@media (max-width: 700px) {
+    .enlaces {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    .enlaces a {
+        white-space: nowrap;
+    }
+
+    header,
+    section {
+        scroll-margin-top: 110px;
+    }
+}
